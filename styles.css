@@ -1384,3 +1384,15 @@
     padding: 8px 10px !important;
   }
 }
+
+/* ===== v37: Keep 1/7 single-line & soften attribution ===== */
+#gmCounter {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+footer a[href*="exercises-dataset"],
+a[href*="exercises-dataset"] {
+  color: #94a3b8 !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(148, 163, 184, 0.35) !important;
+}

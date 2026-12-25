@@ -1,7 +1,7 @@
 /* IRON ATLAS V3 — Service Worker
  * IMPORTANT: change CACHE_NAME every time you edit any app file,
  * otherwise installed users keep the old cached copy. */
-const CACHE_NAME = 'iron-atlas-v3-fast-v36';
+const CACHE_NAME = 'iron-atlas-v3-fast-v37';
 const MEDIA_CACHE = 'iron-atlas-media-v1'; // survives app updates
 const MEDIA_LIMIT = 400;
 const APP_SHELL = [
