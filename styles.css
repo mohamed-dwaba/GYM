@@ -1,0 +1,1386 @@
+    :root {
+      --bg: #07080a;
+      --sidebar: #0b0d12;
+      --surface: #0f131a;
+      --surface-2: #161b25;
+      --surface-3: #1d2431;
+      --border: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f4f6fa;
+      --text-2: #b4bdd0;
+      --muted: #6f7c93;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.12);
+      --accent-border: rgba(239, 68, 68, 0.35);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.12);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.12);
+      --info: #3b82f6;
+      --anim-speed: 1.8s;
+
+      --radius: 14px;
+      --header-bg: rgba(7, 8, 10, 0.86);
+    }
+    html.light {
+      --bg: #f4f6f9;
+      --sidebar: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #eef2f6;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --header-bg: rgba(255, 255, 255, 0.90);
+    }
+    .day-card-v3 {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: transform .14s ease, border-color .14s ease, background .14s ease;
+    }
+    .day-card-v3:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+    .day-card-v3.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .day-card-v3.done {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .muscle-pill-btn {
+      transition: all .14s ease;
+    }
+    .muscle-pill-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[dir="ltr"] body { font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .num { font-variant-numeric: tabular-nums; font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: isolate; }
+    .ltr { direction: ltr; unicode-bidi: isolate; font-family: 'Inter', 'Plus Jakarta Sans', sans-serif; }
+    .surface { background: var(--surface); border: 1px solid var(--border); }
+    .surface-2 { background: var(--surface-2); border: 1px solid var(--border); }
+    .surface-3 { background: var(--surface-3); border: 1px solid var(--border); }
+    .sidebar-shell { background: var(--sidebar); border-color: var(--border); }
+    .muted { color: var(--muted); }
+    .text-2 { color: var(--text-2); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Focus visibility */
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Hairline interactive buttons */
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid transparent;
+      transition: background .15s ease, transform .12s ease;
+    }
+    .btn-primary:hover { background: #dc2626; }
+    .btn-primary:active { transform: scale(0.985); }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); background: var(--surface-3); }
+
+    /* Navigation active indicator */
+    .nav-item {
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: all .15s ease;
+    }
+    .nav-item:hover { color: var(--text); background: var(--surface-2); }
+    .nav-item.active {
+      color: #ffffff;
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    html.light .nav-item.active { color: #b91c1c; }
+
+    /* ===== Exercise Motion Demonstration Stage ===== */
+    .demo-stage {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .demo-stage svg { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .ex-muscle { fill: #ef4444; stroke: #dc2626; stroke-width: 1; animation: musclePulse var(--anim-speed) ease-in-out infinite; }
+    .ex-body { stroke: #0f172a; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .ex-body-thin { stroke: #334155; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+    .ex-head { fill: #0f172a; }
+    .ex-equip { stroke: #475569; stroke-width: 2.6; stroke-linecap: round; fill: none; }
+    .ex-plate { fill: #0f172a; }
+    .ex-bench { stroke: #94a3b8; stroke-width: 3; stroke-linecap: round; fill: none; }
+    .ex-cable { stroke: #64748b; stroke-width: 1.8; stroke-dasharray: 3 2; fill: none; }
+
+    @keyframes musclePulse { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+    @keyframes moveUpDown { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-16px); } }
+    @keyframes moveDownUp { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(15px); } }
+    @keyframes moveSquat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(14px); } }
+    @keyframes moveSwingOut { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-68deg); } }
+    @keyframes moveSwingOutR { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(68deg); } }
+    @keyframes moveCurl { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-105deg); } }
+    @keyframes movePushdown { 0%, 100% { transform: rotate(-55deg); } 50% { transform: rotate(8deg); } }
+    @keyframes moveRow { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(-8px, -11px); } }
+    @keyframes moveCrunch { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(28deg); } }
+    @keyframes moveLegCurl { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(78deg); } }
+    @keyframes moveLegExt { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-72deg); } }
+    @keyframes moveCalf { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes moveHinge { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(42deg); } }
+    @keyframes moveFlyIn { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.32); } }
+    @keyframes moveShrug { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
+    @keyframes setPop { 0% { transform: scale(0.92); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+
+    .anim-updown { animation: moveUpDown var(--anim-speed) ease-in-out infinite; }
+    .anim-downup { animation: moveDownUp var(--anim-speed) ease-in-out infinite; }
+    .anim-squat { animation: moveSquat var(--anim-speed) ease-in-out infinite; }
+    .anim-row { animation: moveRow var(--anim-speed) ease-in-out infinite; }
+    .anim-calf { animation: moveCalf var(--anim-speed) ease-in-out infinite; }
+    .anim-shrug { animation: moveShrug var(--anim-speed) ease-in-out infinite; }
+    .anim-fly { animation: moveFlyIn var(--anim-speed) ease-in-out infinite; transform-origin: 50px 42px; }
+    .anim-swing-l { animation: moveSwingOut var(--anim-speed) ease-in-out infinite; transform-origin: 42px 35px; }
+    .anim-swing-r { animation: moveSwingOutR var(--anim-speed) ease-in-out infinite; transform-origin: 58px 35px; }
+    .anim-curl { animation: moveCurl var(--anim-speed) ease-in-out infinite; transform-origin: 48px 50px; }
+    .anim-pushdown { animation: movePushdown var(--anim-speed) ease-in-out infinite; transform-origin: 46px 46px; }
+    .anim-crunch { animation: moveCrunch var(--anim-speed) ease-in-out infinite; transform-origin: 50px 66px; }
+    .anim-legcurl { animation: moveLegCurl var(--anim-speed) ease-in-out infinite; transform-origin: 54px 52px; }
+    .anim-legext { animation: moveLegExt var(--anim-speed) ease-in-out infinite; transform-origin: 46px 56px; }
+    .anim-hinge { animation: moveHinge var(--anim-speed) ease-in-out infinite; transform-origin: 42px 58px; }
+    .set-done-anim { animation: setPop .24s ease; }
+
+    /* Custom set checkbox */
+    .set-check:checked + span {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    /* Modals & view transitions */
+    .modal-backdrop { background: rgba(3, 5, 8, 0.80); backdrop-filter: blur(8px); }
+    .view-enter { animation: viewFade .2s ease; }
+    @keyframes viewFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* Program card subtle cover grid */
+    .cover-grid {
+      background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    /* Sidebar positioning RTL/LTR */
+    @media (min-width: 1024px) {
+      html[dir="rtl"] .app-main { margin-right: 252px; }
+      html[dir="ltr"] .app-main { margin-left: 252px; }
+      html[dir="rtl"] .desktop-sidebar { right: 0; left: auto; border-left: 1px solid var(--border); border-right: none; }
+      html[dir="ltr"] .desktop-sidebar { left: 0; right: auto; border-right: 1px solid var(--border); border-left: none; }
+    }
+  
+    html.light .surface .border-white\/10,
+    html.light .surface-2 .border-white\/10,
+    html.light .border-white\/10 { border-color: rgba(15, 23, 42, 0.10) !important; }
+    html.light .border-white\/15 { border-color: rgba(15, 23, 42, 0.14) !important; }
+    html.light .bg-white\/5 { background-color: rgba(15, 23, 42, 0.03) !important; }
+    html.light .bg-white\/10 { background-color: rgba(15, 23, 42, 0.06) !important; }
+    html.light .hover\:bg-white\/5:hover { background-color: rgba(15, 23, 42, 0.04) !important; }
+    html.light .divide-white\/5 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(15, 23, 42, 0.08) !important; }
+    html.light .v3-prev-perf .text-white\/90 { color: #0f172a !important; }
+    html.light .day-card-v3.active { background: rgba(239, 68, 68, 0.08); }
+  
+    .phase-card-v3 {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: transform .14s ease, border-color .14s ease, background .14s ease;
+    }
+    .phase-card-v3:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+    .phase-card-v3.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.25);
+    }
+    html.light .phase-card-v3.active {
+      background: rgba(239, 68, 68, 0.08);
+    }
+    .week-pill-v3 {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      transition: all .13s ease;
+    }
+    .week-pill-v3:hover { border-color: var(--border-strong); color: var(--text); }
+    .week-pill-v3.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+  
+    /* ===== IRON ATLAS — Workout UI Polish V2 (Same Locked Structure) ===== */
+    #view-workout > .surface:first-child {
+      background:
+        radial-gradient(640px 200px at 88% -10%, rgba(239, 68, 68, 0.09), transparent 65%),
+        radial-gradient(480px 180px at 10% -15%, rgba(16, 185, 129, 0.06), transparent 65%),
+        var(--surface);
+      border-color: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 18px 42px -24px rgba(0, 0, 0, 0.65);
+    }
+    html.light #view-workout > .surface:first-child {
+      background:
+        radial-gradient(640px 200px at 88% -10%, rgba(239, 68, 68, 0.05), transparent 65%),
+        radial-gradient(480px 180px at 10% -15%, rgba(16, 185, 129, 0.04), transparent 65%),
+        var(--surface);
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.14);
+    }
+    .phase-card-v3 {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)), var(--surface-2);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+      transition: transform .16s cubic-bezier(.2,.8,.2,1), border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .phase-card-v3:hover {
+      transform: translateY(-2px);
+      border-color: rgba(239, 68, 68, 0.42);
+      box-shadow: 0 10px 24px -14px rgba(239, 68, 68, 0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .phase-card-v3.active {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(239, 68, 68, 0.04)), var(--surface-2);
+      border-color: rgba(239, 68, 68, 0.55);
+      box-shadow: 0 10px 28px -16px rgba(239, 68, 68, 0.45), inset 0 1px 0 rgba(255,255,255,0.10);
+    }
+    .week-pill-v3 {
+      border-radius: 10px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+      transition: transform .12s ease, background .14s ease, border-color .14s ease, box-shadow .14s ease;
+    }
+    .week-pill-v3:hover { transform: translateY(-1px); }
+    .week-pill-v3.active {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-color: #ef4444;
+      box-shadow: 0 6px 16px -6px rgba(239, 68, 68, 0.6);
+    }
+    .day-card-v3 {
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.005)), var(--surface-2);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.035);
+      transition: transform .16s cubic-bezier(.2,.8,.2,1), border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .day-card-v3:hover {
+      transform: translateY(-2px);
+      border-color: rgba(239, 68, 68, 0.40);
+      box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.55);
+    }
+    .day-card-v3.active {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(239, 68, 68, 0.03)), var(--surface-2);
+      border-color: rgba(239, 68, 68, 0.55);
+      box-shadow: 0 10px 26px -16px rgba(239, 68, 68, 0.42), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .day-card-v3.done {
+      border-color: rgba(16, 185, 129, 0.50);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.02)), var(--surface-2);
+    }
+    #exercisesList > article {
+      border-radius: 16px;
+      box-shadow: 0 10px 26px -20px rgba(0, 0, 0, 0.55);
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    #exercisesList > article:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 34px -20px rgba(0, 0, 0, 0.70);
+    }
+    .step-badge-v2 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      margin-inline-end: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    html.light .step-badge-v2 {
+      background: rgba(239, 68, 68, 0.10);
+      color: #dc2626;
+    }
+  
+    .phase-accordion-v3 {
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color .16s ease, background .16s ease;
+    }
+    html.light .phase-accordion-v3 {
+      background: rgba(15, 23, 42, 0.02);
+    }
+    .phase-accordion-v3:hover {
+      border-color: var(--border-strong);
+    }
+    .phase-accordion-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: transparent;
+      transition: background .14s ease;
+    }
+    .phase-accordion-head:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    html.light .phase-accordion-head:hover {
+      background: rgba(15, 23, 42, 0.03);
+    }
+    .phase-chev-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+  
+    /* ===== IRON ATLAS — GLOBAL MOTION & ANIMATION SYSTEM ===== */
+    :root {
+      --motion-fast: 150ms;
+      --motion-base: 240ms;
+      --motion-page: 320ms;
+      --ease-athletic: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes iaPageIn {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes iaCardRise {
+      from { opacity: 0; transform: translate3d(0, 14px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes iaSetPop {
+      0%   { transform: scale(0.86); }
+      55%  { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    @keyframes iaMediaFade {
+      from { opacity: 0; transform: scale(0.985); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes iaShimmer {
+      0%   { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes iaAmbientDrift {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    /* Smooth view/page transitions */
+    .view-enter:not(.hidden) {
+      animation: iaPageIn var(--motion-page) var(--ease-athletic) both;
+      will-change: transform, opacity;
+    }
+
+    /* Scroll reveal utility (used by IntersectionObserver) */
+    .ia-reveal {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 300ms var(--ease-athletic), transform 320ms var(--ease-athletic);
+    }
+    .ia-reveal.ia-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Smooth accordion reveal when expanding Phase cards */
+    #phaseCardsInner:not(.hidden) {
+      animation: iaPageIn 240ms var(--ease-athletic) both;
+    }
+
+    /* Press micro-interactions on interactive controls (touch & desktop) */
+    .btn-primary, .btn-ghost, .nav-item, .phase-card-v3, .day-card-v3, .week-pill-v3, .muscle-pill-btn {
+      transition:
+        transform var(--motion-fast) var(--ease-snap),
+        background-color var(--motion-base) ease,
+        border-color var(--motion-base) ease,
+        box-shadow var(--motion-base) var(--ease-athletic),
+        color var(--motion-fast) ease;
+    }
+    .btn-primary:active, .btn-ghost:active, .week-pill-v3:active,
+    .day-card-v3:active, .phase-card-v3:active, .muscle-pill-btn:active {
+      transform: scale(0.975);
+    }
+
+    /* Satisfying set-completion pop feedback */
+    [data-log-done]:checked {
+      animation: iaSetPop 240ms var(--ease-athletic);
+    }
+    .ia-done-flash {
+      animation: iaSetPop 260ms var(--ease-athletic);
+    }
+
+    /* Smooth animated progress bars */
+    #dayProgressBar, .day-card-v3 .h-full, .phase-card-v3 .h-full {
+      transition: width 380ms var(--ease-athletic), background-color 220ms ease;
+    }
+
+    /* Smooth exercise media crossfade (GIF <-> Video) */
+    #exercisesList img, #exercisesList iframe, #gmMediaBox img, #gmMediaBox iframe {
+      animation: iaMediaFade 240ms var(--ease-athletic) both;
+    }
+
+    /* Subtle shimmer skeleton class for loading media states */
+    .ia-shimmer {
+      background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.24) 50%, rgba(148,163,184,0.12) 75%);
+      background-size: 200% 100%;
+      animation: iaShimmer 1.5s linear infinite;
+    }
+
+    /* Desktop-only rich hover lifts (never stick on mobile touch) */
+    @media (hover: hover) and (pointer: fine) {
+      .nav-item:hover svg { transform: translateX(-2px); transition: transform var(--motion-fast) var(--ease-snap); }
+      html[dir="ltr"] .nav-item:hover svg { transform: translateX(2px); }
+      #programCoverGrid > div:hover {
+        transform: translate3d(0, -3px, 0);
+        box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.72);
+        transition: transform 220ms var(--ease-athletic), box-shadow 220ms var(--ease-athletic), border-color 200ms ease;
+      }
+      #view-dashboard .surface:hover {
+        border-color: var(--border-strong);
+      }
+      .ia-hero-ambient {
+        background-size: 180% 180%;
+        animation: iaAmbientDrift 16s ease-in-out infinite;
+      }
+    }
+
+    /* Respect reduced-motion accessibility preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .ia-reveal { opacity: 1 !important; transform: none !important; }
+    }
+  
+    /* ===== IRON ATLAS — SMART GYM MODE CARD POLISH & ANIMATIONS ===== */
+    @keyframes gmCardSwap {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes gmGlowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35), 0 18px 40px -20px rgba(0,0,0,0.7); }
+      50%      { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.0), 0 22px 46px -20px rgba(16,185,129,0.28); }
+    }
+    #view-gymmode .surface {
+      border-radius: 20px;
+      background:
+        radial-gradient(520px 180px at 85% -12%, rgba(239, 68, 68, 0.10), transparent 65%),
+        radial-gradient(420px 180px at 10% 108%, rgba(16, 185, 129, 0.07), transparent 65%),
+        var(--surface);
+      border-color: rgba(255, 255, 255, 0.11);
+      box-shadow: 0 22px 48px -26px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 220ms var(--ease-athletic), border-color 220ms ease, box-shadow 220ms ease;
+    }
+    html.light #view-gymmode .surface {
+      background:
+        radial-gradient(520px 180px at 85% -12%, rgba(239, 68, 68, 0.05), transparent 65%),
+        radial-gradient(420px 180px at 10% 108%, rgba(16, 185, 129, 0.04), transparent 65%),
+        var(--surface);
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 16px 36px -20px rgba(15, 23, 42, 0.16);
+    }
+    .gm-swap-anim {
+      animation: gmCardSwap 280ms var(--ease-athletic) both;
+    }
+    .gm-set-done-pulse {
+      animation: gmGlowPulse 520ms var(--ease-athletic);
+    }
+    #view-gymmode button {
+      transition: transform 140ms var(--ease-snap), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    #view-gymmode button:active {
+      transform: scale(0.965);
+    }
+    #gmMediaBox {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.6);
+      transition: transform 220ms var(--ease-athletic), box-shadow 220ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      #gmMediaBox:hover { transform: scale(1.01); }
+    }
+    #view-gymmode input[type="number"], #view-gymmode input[type="text"] {
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+    #view-gymmode input:focus {
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+    }
+  
+    /* ===== IRON ATLAS — FLAGSHIP GYM MODE SHOWCASE CARD ===== */
+    @keyframes gmSweep {
+      0%   { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+      18%  { opacity: 0.45; }
+      45%  { transform: translateX(260%) skewX(-20deg); opacity: 0; }
+      100% { transform: translateX(260%) skewX(-20deg); opacity: 0; }
+    }
+    @keyframes gmBreath {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50%      { opacity: 0.90; transform: scale(1.06); }
+    }
+    @keyframes gmDotPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      50%      { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+    @keyframes gmOrbFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-12deg); }
+      50%      { transform: translate3d(0, -6px, 0) rotate(-8deg); }
+    }
+
+    .gm-showcase-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 24px 26px;
+      background:
+        linear-gradient(125deg, #0b0e14 0%, #111622 52%, #180d12 100%);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      box-shadow:
+        0 26px 56px -28px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 220ms var(--ease-athletic), border-color 220ms ease, box-shadow 260ms var(--ease-athletic);
+    }
+    html.light .gm-showcase-card {
+      background:
+        linear-gradient(125deg, #0f172a 0%, #172033 55%, #231118 100%);
+      border-color: rgba(239, 68, 68, 0.35);
+      box-shadow: 0 22px 48px -22px rgba(15, 23, 42, 0.45);
+    }
+    .gm-showcase-card::before {
+      /* Subtle architectural diagonal grid */
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(135deg, rgba(0,0,0,0.85), transparent 72%);
+      -webkit-mask-image: linear-gradient(135deg, rgba(0,0,0,0.85), transparent 72%);
+    }
+    .gm-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(239, 68, 68, 0.20), transparent 60%);
+      transition: opacity 280ms ease;
+    }
+    .gm-glow-orb {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 999px;
+      top: -110px;
+      inset-inline-end: -60px;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.36) 0%, rgba(239, 68, 68, 0.06) 45%, transparent 72%);
+      animation: gmBreath 6.5s ease-in-out infinite;
+    }
+    .gm-sweep {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 34%;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.11), transparent);
+      animation: gmSweep 8s ease-in-out infinite;
+    }
+    .gm-icon-anchor {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(239, 68, 68, 0.25), rgba(239, 68, 68, 0.06));
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      box-shadow: 0 12px 26px -12px rgba(239, 68, 68, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      animation: gmOrbFloat 5.5s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    .gm-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #ef4444;
+      display: inline-block;
+      animation: gmDotPulse 2.2s ease-in-out infinite;
+    }
+    .gm-cta-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: 0 14px 30px -12px rgba(239, 68, 68, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 150ms var(--ease-snap), box-shadow 220ms ease, filter 180ms ease;
+    }
+    .gm-cta-btn:active {
+      transform: scale(0.965);
+    }
+    .gm-cta-btn .gm-cta-arrow {
+      transition: transform 180ms var(--ease-athletic);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .gm-showcase-card:hover {
+        border-color: rgba(239, 68, 68, 0.55);
+        box-shadow:
+          0 32px 64px -26px rgba(239, 68, 68, 0.32),
+          0 24px 48px -24px rgba(0, 0, 0, 0.90),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      }
+      .gm-showcase-card:hover .gm-spotlight { opacity: 1; }
+      .gm-cta-btn:hover {
+        filter: brightness(1.06);
+        box-shadow: 0 18px 36px -10px rgba(239, 68, 68, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+      .gm-cta-btn:hover .gm-cta-arrow { transform: translateX(-4px); }
+      html[dir="ltr"] .gm-cta-btn:hover .gm-cta-arrow { transform: translateX(4px); }
+    }
+    @media (max-width: 640px) {
+      .gm-showcase-card { padding: 18px; border-radius: 18px; }
+      .gm-glow-orb { width: 180px; height: 180px; top: -70px; }
+      .gm-sweep { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gm-glow-orb, .gm-sweep, .gm-live-dot, .gm-icon-anchor { animation: none !important; }
+    }
+  
+    /* ===== IRON ATLAS — ACTIVE GYM MODE CARD (CINEMATIC REDESIGN V2) ===== */
+    @keyframes gmAmbientSweep {
+      0%   { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+      20%  { opacity: 0.35; }
+      42%  { transform: translateX(260%) skewX(-18deg); opacity: 0; }
+      100% { transform: translateX(260%) skewX(-18deg); opacity: 0; }
+    }
+    @keyframes gmCtaSheen {
+      0%   { transform: translateX(-130%) skewX(-20deg); }
+      38%  { transform: translateX(260%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+    @keyframes gmRingGlow {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.45)); }
+      50%      { filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.85)); }
+    }
+    @keyframes gmCardEnterV2 {
+      from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.982); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    #view-gymmode > div > .surface {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px !important;
+      padding: 22px !important;
+      background:
+        radial-gradient(460px 220px at 85% -8%, rgba(239, 68, 68, 0.16), transparent 62%),
+        radial-gradient(380px 200px at 12% 106%, rgba(16, 185, 129, 0.11), transparent 62%),
+        linear-gradient(155deg, #0b0e14 0%, #101520 55%, #160d12 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.13) !important;
+      box-shadow:
+        0 30px 64px -26px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(239, 68, 68, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+      animation: gmCardEnterV2 320ms var(--ease-athletic) both;
+    }
+    #view-gymmode > div > .surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(160deg, rgba(0,0,0,0.65), transparent 55%);
+      -webkit-mask-image: linear-gradient(160deg, rgba(0,0,0,0.65), transparent 55%);
+    }
+    #view-gymmode > div > .surface::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 32%;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
+      animation: gmAmbientSweep 9s ease-in-out infinite;
+    }
+    #view-gymmode > div > .surface > * { position: relative; z-index: 1; }
+
+    /* Light mode adaptation */
+    html.light #view-gymmode > div > .surface {
+      background:
+        radial-gradient(460px 220px at 85% -8%, rgba(239, 68, 68, 0.07), transparent 62%),
+        radial-gradient(380px 200px at 12% 106%, rgba(16, 185, 129, 0.06), transparent 62%),
+        #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+      box-shadow: 0 22px 46px -22px rgba(15, 23, 42, 0.18) !important;
+    }
+
+    /* Exercise Title & Muscle Badge */
+    #gmMuscle {
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      box-shadow: 0 6px 16px -8px rgba(239, 68, 68, 0.55);
+      padding: 3px 10px !important;
+      border-radius: 999px !important;
+    }
+    #gmTitle {
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+    }
+    html.light #gmTitle { text-shadow: none; }
+
+    /* Demonstration Stage (#gmAnimBox) — Framed studio viewport */
+    #gmAnimBox {
+      border-radius: 20px !important;
+      max-width: 100% !important;
+      padding: 10px !important;
+      background: #f8fafc !important;
+      border: 2px solid rgba(239, 68, 68, 0.28) !important;
+      box-shadow:
+        0 20px 42px -18px rgba(0, 0, 0, 0.72),
+        0 0 0 4px rgba(239, 68, 68, 0.06),
+        inset 0 2px 12px rgba(15, 23, 42, 0.08) !important;
+      transition: transform 220ms var(--ease-athletic), border-color 220ms ease, box-shadow 240ms ease;
+    }
+    #gmAnimBox img, #gmAnimBox iframe {
+      border-radius: 12px;
+      animation: iaMediaFade 240ms var(--ease-athletic) both;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      #gmAnimBox:hover {
+        transform: translateY(-2px) scale(1.015);
+        border-color: rgba(239, 68, 68, 0.55) !important;
+        box-shadow: 0 24px 48px -18px rgba(239, 68, 68, 0.28), 0 0 0 4px rgba(239, 68, 68, 0.10) !important;
+      }
+    }
+
+    /* Active Set Inputs Container */
+    #gmSetArea {
+      border-radius: 16px !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    html.light #gmSetArea {
+      background: #f8fafc !important;
+      border: 1px solid rgba(15, 23, 42, 0.10) !important;
+    }
+    #gmSetArea input {
+      border-radius: 12px !important;
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 140ms ease;
+    }
+    #gmSetArea input:focus {
+      border-color: rgba(239, 68, 68, 0.65) !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.20) !important;
+    }
+
+    /* Giant Emerald CTA (#gmCompleteBtn) — Dimensional + animated light sheen */
+    #gmCompleteBtn {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px !important;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow:
+        0 16px 34px -12px rgba(16, 185, 129, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+      transition: transform 150ms var(--ease-snap), box-shadow 220ms ease, filter 180ms ease !important;
+    }
+    #gmCompleteBtn::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 30%;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: gmCtaSheen 5.5s ease-in-out infinite;
+    }
+    #gmCompleteBtn:active { transform: scale(0.965) !important; }
+    @media (hover: hover) and (pointer: fine) {
+      #gmCompleteBtn:hover {
+        filter: brightness(1.06);
+        box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+      }
+    }
+
+    /* Rest Timer Ring Glow */
+    #gmTimerRing {
+      animation: gmRingGlow 3s ease-in-out infinite;
+      transition: stroke-dashoffset 320ms linear;
+    }
+
+    /* Counter pill */
+    #gmCounter {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 6px 14px -8px rgba(0,0,0,0.6);
+    }
+
+    /* Tutorial link button polish */
+    #gmYoutube {
+      border-radius: 14px !important;
+      transition: transform 150ms var(--ease-snap), background-color 180ms ease, border-color 180ms ease !important;
+    }
+    #gmYoutube:active { transform: scale(0.975); }
+
+    @media (prefers-reduced-motion: reduce) {
+      #view-gymmode > div > .surface::after,
+      #gmCompleteBtn::after,
+      #gmTimerRing { animation: none !important; }
+    }
+  
+    /* ===== Polish GIF/Video Toggle Spacing & Hide Native Number Spinners in Gym Mode ===== */
+    #gmAnimBox {
+      padding: 12px !important;
+      gap: 10px !important;
+    }
+    #gmAnimBox > div:first-child {
+      margin: 2px 0 8px 0 !important;
+      padding: 4px !important;
+      border-radius: 14px !important;
+      width: 100% !important;
+      background: rgba(15, 23, 42, 0.08) !important;
+    }
+    #gmTogGif, #gmTogVid {
+      padding-top: 9px !important;
+      padding-bottom: 9px !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      border-radius: 10px !important;
+      min-height: 36px !important;
+    }
+    /* Hide ugly native white browser up/down arrows inside Gym Mode +/- steppers */
+    #gmSetArea input[type="number"]::-webkit-outer-spin-button,
+    #gmSetArea input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none !important;
+      margin: 0 !important;
+    }
+    #gmSetArea input[type="number"] {
+      -moz-appearance: textfield !important;
+      appearance: textfield !important;
+    }
+  
+    /* ===== FIX: Zero Clipping on Gym Mode GIF/Video Toggle ===== */
+    #gmAnimBox {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      justify-content: flex-start !important;
+      aspect-ratio: auto !important;
+      height: auto !important;
+      overflow: visible !important;
+      padding: 12px !important;
+      gap: 10px !important;
+    }
+    #gmAnimBox > div:first-child {
+      flex-shrink: 0 !important;
+      margin: 0 !important;
+      padding: 4px !important;
+      width: 100% !important;
+      height: auto !important;
+      overflow: visible !important;
+      border-radius: 14px !important;
+      background: rgba(15, 23, 42, 0.09) !important;
+    }
+    #gmAnimBox > div:nth-child(2) {
+      width: 100% !important;
+      aspect-ratio: 1 / 1 !important;
+      border-radius: 14px !important;
+      overflow: hidden !important;
+      background: #ffffff !important;
+    }
+    #gmAnimBox > div:nth-child(2) img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+    }
+    #gmTogGif, #gmTogVid {
+      min-height: 38px !important;
+      padding: 8px 12px !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      line-height: 1.2 !important;
+      border-radius: 10px !important;
+    }
+  
+    #gmAnimBox {
+      max-width: 360px !important;
+      margin-inline: auto !important;
+    }
+    #gmWMinus, #gmWPlus, #gmRMinus, #gmRPlus {
+      transition: transform 120ms ease, background-color 150ms ease;
+    }
+    #gmWMinus:active, #gmWPlus:active, #gmRMinus:active, #gmRPlus:active {
+      transform: scale(0.92);
+    }
+  
+    /* ===== v26: Reference-Matched Sharp Athletic Gym Mode Card ===== */
+    #view-gymmode > div > .surface {
+      border-radius: 12px !important;
+    }
+    #gmAnimBox {
+      border-radius: 10px !important;
+      max-width: 380px !important;
+      margin-inline: auto !important;
+      padding: 10px !important;
+      gap: 10px !important;
+    }
+    #gmAnimBox > div:first-child {
+      border-radius: 8px !important;
+    }
+    #gmAnimBox > div:nth-child(2) {
+      border-radius: 8px !important;
+    }
+    #gmTogGif, #gmTogVid {
+      border-radius: 6px !important;
+    }
+    #gmYoutube {
+      border-radius: 8px !important;
+    }
+    #gmTrackerPanel {
+      border-radius: 10px !important;
+      background: #14171d !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      box-shadow: none !important;
+      padding: 18px !important;
+    }
+    html.light #gmTrackerPanel {
+      background: #f8fafc !important;
+      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    }
+    /* Remove tight nested double-frame around #gmSetArea */
+    #gmSetArea, html.light #gmSetArea {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+    .gm-stepper-card {
+      background: #1b1f27;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px !important;
+      box-shadow: none;
+    }
+    html.light .gm-stepper-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+    .gm-step-btn {
+      background: #272c36;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px !important;
+      color: #f8fafc;
+      transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+    .gm-step-btn:hover {
+      background: #323846;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .gm-step-btn:active {
+      transform: scale(0.92);
+    }
+    html.light .gm-step-btn {
+      background: #e2e8f0;
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+    }
+    #gmSetArea input {
+      border-radius: 4px !important;
+    }
+    #gmSetArea input:focus {
+      box-shadow: none !important;
+      border-color: transparent !important;
+    }
+    #gmCompleteBtn {
+      border-radius: 8px !important;
+      padding-top: 14px !important;
+      padding-bottom: 14px !important;
+      font-size: 15px !important;
+    }
+    #gmTimerStrip {
+      border-radius: 10px !important;
+      background: #14171d !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    }
+    html.light #gmTimerStrip {
+      background: #f8fafc !important;
+      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    }
+    #gmPrevBtn, #gmNextBtn {
+      border-radius: 6px !important;
+    }
+    #gmCounter {
+      border-radius: 6px !important;
+    }
+  
+    /* ===== v27: Crisp Native-Scale GIF Stage (Reversible Option 3) ===== */
+    #gmAnimBox {
+      max-width: 100% !important;
+      width: 100% !important;
+      background: #14171d !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      box-shadow: none !important;
+      padding: 12px !important;
+      gap: 12px !important;
+    }
+    html.light #gmAnimBox {
+      background: #f1f5f9 !important;
+      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    }
+    #gmAnimBox > div:first-child {
+      background: rgba(255, 255, 255, 0.06) !important;
+    }
+    html.light #gmAnimBox > div:first-child {
+      background: rgba(15, 23, 42, 0.08) !important;
+    }
+    #gmAnimBox > div:nth-child(2) {
+      width: 100% !important;
+      aspect-ratio: auto !important;
+      min-height: 248px !important;
+      padding: 14px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: #ffffff !important;
+      border-radius: 8px !important;
+      overflow: hidden !important;
+    }
+    #gmAnimBox > div:nth-child(2) img {
+      width: 220px !important;
+      height: 220px !important;
+      max-width: 100% !important;
+      object-fit: contain !important;
+      margin: 0 auto !important;
+    }
+    #gmAnimBox > div:nth-child(2) iframe {
+      width: 100% !important;
+      aspect-ratio: 16 / 9 !important;
+      height: auto !important;
+      border-radius: 6px !important;
+    }
+  
+    /* ===== v32: Inline In-Card Celebration ===== */
+    @keyframes iaInlinePop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes iaTrophyGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.40), 0 10px 24px -8px rgba(16, 185, 129, 0.65); }
+      50% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0), 0 14px 30px -6px rgba(16, 185, 129, 0.85); }
+    }
+    #gmDonePanel {
+      animation: iaInlinePop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .ia-inline-trophy {
+      animation: iaTrophyGlow 2.2s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #gmDonePanel, .ia-inline-trophy { animation: none !important; }
+    }
+  
+    /* ===== v34: Modern Live Interactive Analytics & Muscle Map ===== */
+    #iaAnalyticsHero {
+      background:
+        radial-gradient(520px 200px at 85% -15%, rgba(239, 68, 68, 0.14), transparent 65%),
+        radial-gradient(420px 180px at 10% 110%, rgba(16, 185, 129, 0.10), transparent 65%),
+        #11151c;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+    }
+    html.light #iaAnalyticsHero {
+      background:
+        radial-gradient(520px 200px at 85% -15%, rgba(239, 68, 68, 0.08), transparent 65%),
+        #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+    #muscleMapContainer {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(239, 68, 68, 0.08), transparent 62%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        #0a0d12 !important;
+      background-size: 100% 100%, 24px 24px, 24px 24px, 100% 100% !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 12px !important;
+      position: relative;
+      overflow: hidden;
+    }
+    html.light #muscleMapContainer {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(239, 68, 68, 0.06), transparent 62%),
+        #f1f5f9 !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    .ia-muscle-part {
+      cursor: pointer;
+      transition: fill 280ms ease, opacity 200ms ease, stroke 180ms ease, filter 260ms ease;
+    }
+    .ia-muscle-part:hover {
+      stroke: #ffffff !important;
+      stroke-width: 1.6 !important;
+      filter: brightness(1.18) drop-shadow(0 0 8px rgba(255, 255, 255, 0.35));
+    }
+    .ia-muscle-part.ia-selected {
+      stroke: #ffffff !important;
+      stroke-width: 2 !important;
+      filter: brightness(1.22) drop-shadow(0 0 10px rgba(16, 185, 129, 0.6));
+    }
+    .ia-map-mode-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      transition: all 160ms ease;
+      color: #94a3b8;
+    }
+    .ia-map-mode-btn.active {
+      background: #ef4444;
+      color: #ffffff;
+      box-shadow: 0 6px 14px -6px rgba(239, 68, 68, 0.75);
+    }
+    .ia-map-mode-btn.active.live-mode {
+      background: #10b981;
+      box-shadow: 0 6px 14px -6px rgba(16, 185, 129, 0.75);
+    }
+    .ia-ana-card {
+      background: #11151c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+    }
+    html.light .ia-ana-card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+  
+    /* ===== v35: Senior Designer Gym Mode Studio Cockpit ===== */
+    #gmStudioCard {
+      background:
+        radial-gradient(640px 260px at 85% -15%, rgba(239, 68, 68, 0.08), transparent 65%),
+        radial-gradient(500px 240px at 10% 110%, rgba(16, 185, 129, 0.06), transparent 65%),
+        #0c0f15 !important;
+      border-radius: 16px !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.85) !important;
+    }
+    html.light #gmStudioCard {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      box-shadow: 0 24px 54px -24px rgba(15, 23, 42, 0.18) !important;
+    }
+    #gmStudioCard::before, #gmStudioCard::after { display: none !important; }
+    #gmTitle {
+      letter-spacing: -0.025em;
+      text-shadow: none !important;
+    }
+    html.light #gmTitle { color: #0f172a !important; }
+    #gmMuscle {
+      border-radius: 6px !important;
+      box-shadow: none !important;
+    }
+    #gmTrackerPanel {
+      background: transparent !important;
+      border: 0 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+      border-radius: 0 !important;
+      padding: 18px 0 0 0 !important;
+      box-shadow: none !important;
+    }
+    html.light #gmTrackerPanel {
+      background: transparent !important;
+      border-top-color: rgba(15, 23, 42, 0.1) !important;
+    }
+    #gmTimerStrip {
+      background: transparent !important;
+      border: 0 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+      border-radius: 0 !important;
+      padding: 16px 0 0 0 !important;
+      box-shadow: none !important;
+    }
+    html.light #gmTimerStrip {
+      background: transparent !important;
+      border-top-color: rgba(15, 23, 42, 0.1) !important;
+    }
+    html.light #gmTimerText { color: #0f172a !important; }
+    .gm-stepper-card {
+      background: #131720 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 12px !important;
+      padding: 16px !important;
+    }
+    html.light .gm-stepper-card {
+      background: #f8fafc !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    .gm-step-btn {
+      width: 42px !important;
+      height: 42px !important;
+      border-radius: 9px !important;
+      background: #1f2532 !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      color: #f8fafc !important;
+      font-size: 20px !important;
+    }
+    .gm-step-btn:hover {
+      background: #2a3242 !important;
+      border-color: rgba(255, 255, 255, 0.22) !important;
+    }
+    html.light .gm-step-btn {
+      background: #e2e8f0 !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      color: #0f172a !important;
+    }
+    #gmCompleteBtn {
+      border-radius: 11px !important;
+      background: #10b981 !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      box-shadow: 0 12px 26px -10px rgba(16, 185, 129, 0.65) !important;
+    }
+    #gmCompleteBtn:hover {
+      background: #059669 !important;
+    }
+    #gmCompleteBtn::after { display: none !important; }
+    #gmAnimBox {
+      background: #12161f !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 12px !important;
+      padding: 12px !important;
+    }
+    html.light #gmAnimBox {
+      background: #f1f5f9 !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    #gmAnimBox > div:nth-child(2) {
+      border-radius: 9px !important;
+      min-height: 268px !important;
+    }
+    #gmAnimBox > div:nth-child(2) img {
+      width: 230px !important;
+      height: 230px !important;
+    }
+    #gmYoutube {
+      border-radius: 10px !important;
+    }
+    .gm-step-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      transition: all 200ms ease;
+    }
+    .gm-step-dot.done { background: #10b981; }
+    .gm-step-dot.active { width: 18px; background: #ef4444; }
+  
+/* ===== v36: Mobile Rest Timer Zero-Overflow Fix ===== */
+#gmStudioCard {
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+#gmTimerStrip {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+#gmTimerStrip > div {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#gmTimerStrip > div:last-child {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+}
+@media (max-width: 440px) {
+  #gmActiveBody {
+    padding: 14px !important;
+  }
+  #gmTimerStrip {
+    padding-top: 14px !important;
+    justify-content: center !important;
+  }
+  #gmTimerStrip > div:first-child {
+    width: 100%;
+    justify-content: center;
+  }
+  #gmTimerStrip > div:last-child {
+    width: 100%;
+    justify-content: center;
+  }
+  #gmTimerStart {
+    padding: 8px 16px !important;
+  }
+  #gmTimerPlus {
+    padding: 8px 12px !important;
+  }
+  #gmTimerReset {
+    padding: 8px 10px !important;
+  }
+}
