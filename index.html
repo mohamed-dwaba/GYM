@@ -231,7 +231,26 @@
       html[dir="rtl"] .desktop-sidebar { right: 0; left: auto; border-left: 1px solid var(--border); border-right: none; }
       html[dir="ltr"] .desktop-sidebar { left: 0; right: auto; border-right: 1px solid var(--border); border-left: none; }
     }
+  
+    html.light .surface .border-white\/10,
+    html.light .surface-2 .border-white\/10,
+    html.light .border-white\/10 { border-color: rgba(15, 23, 42, 0.10) !important; }
+    html.light .border-white\/15 { border-color: rgba(15, 23, 42, 0.14) !important; }
+    html.light .bg-white\/5 { background-color: rgba(15, 23, 42, 0.03) !important; }
+    html.light .bg-white\/10 { background-color: rgba(15, 23, 42, 0.06) !important; }
+    html.light .hover\:bg-white\/5:hover { background-color: rgba(15, 23, 42, 0.04) !important; }
+    html.light .divide-white\/5 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(15, 23, 42, 0.08) !important; }
+    html.light .v3-prev-perf .text-white\/90 { color: #0f172a !important; }
+    html.light .day-card-v3.active { background: rgba(239, 68, 68, 0.08); }
   </style>
+  <meta name="theme-color" content="#07080a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IRON ATLAS" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 </head>
 <body class="min-h-screen">
 
@@ -328,6 +347,8 @@
         <span id="dsStatusBadge" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-lg surface-2 text-[10px] font-bold text-amber-400 num">GIF Library…</span>
         <button id="langToggle" class="px-2.5 py-1.5 rounded-lg btn-ghost text-[11px] font-extrabold ltr">EN</button>
         <button id="unitToggle" class="px-2.5 py-1.5 rounded-lg btn-ghost text-[11px] font-extrabold ltr">KG</button>
+        <button id="pwaInstallBtn" class="hidden px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold btn-primary items-center gap-1.5 shrink-0" title="Install IRON ATLAS App"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>Install</span></button>
+        <span id="pwaOfflineBadge" class="hidden px-2 py-1 rounded-lg text-[10px] font-extrabold bg-amber-500/20 text-amber-400 border border-amber-500/40 shrink-0">Offline</span>
         <button id="themeToggle" class="p-2 rounded-lg btn-ghost" title="Theme">
           <i data-lucide="sun" class="w-3.5 h-3.5"></i>
         </button>
@@ -342,6 +363,19 @@
 
       <!-- ============ VIEW 1: DASHBOARD (COMMAND CENTER) ============ -->
       <section id="view-dashboard" class="view-enter space-y-6">
+        <div id="pwaDashBanner" class="hidden surface rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 border border-red-500/30 bg-red-500/5">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="data:image/png;base64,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" alt="IRON ATLAS" class="w-11 h-11 rounded-xl shrink-0 border border-white/10" />
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold">تثبيت تطبيق <span class="ltr text-red-400">IRON ATLAS</span></div>
+              <div class="text-[11px] muted truncate">افتحه كـتطبيق مستقل بدون شريط المتصفح مع وضع الجيم الأوفلاين</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="pwaBannerInstall" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold btn-primary">تثبيت التطبيق</button>
+            <button id="pwaBannerDismiss" class="px-2.5 py-1.5 rounded-lg text-xs font-bold btn-ghost">لاحقاً</button>
+          </div>
+        </div>
         <!-- Hero Featured Card -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
           <div class="xl:col-span-8 relative rounded-2xl overflow-hidden border border-white/10 min-h-[250px] flex flex-col justify-between">
@@ -431,6 +465,40 @@
           <span class="px-3 py-1 rounded-md surface-2 text-xs font-bold num" id="programsTotalBadge">5 Programs</span>
         </div>
         <div id="programCoverGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+      
+        <div id="programCompareCard" class="surface rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold">مقارنة البرامج / Program Comparison</h3>
+              <p class="text-[11px] muted mt-0.5">بيانات فعلية مستخرجة من هيكل كل برنامج دون تعديل</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse min-w-[600px]">
+              <thead>
+                <tr id="programCompareHeadRow" class="border-b border-white/10 text-[11px] muted uppercase tracking-wide">
+                  <th class="py-2.5 px-3 text-start font-bold">Program</th>
+                  <th class="py-2.5 px-3 text-center font-bold whitespace-nowrap">Frequency</th>
+                  <th class="py-2.5 px-3 text-center font-bold whitespace-nowrap">Phases</th>
+                  <th class="py-2.5 px-3 text-center font-bold whitespace-nowrap">Weeks</th>
+                  <th class="py-2.5 px-3 text-center font-bold whitespace-nowrap">Workout Days</th>
+                  <th class="py-2.5 px-3 text-center font-bold whitespace-nowrap">Entries</th>
+                </tr>
+              </thead>
+              <tbody id="programCompareBody" class="divide-y divide-white/5"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="workoutRoadmapCard" class="surface rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold">خريطة البرنامج / Interactive Workout Roadmap</h3>
+              <p class="text-[11px] muted mt-0.5">اضغط على أي يوم للانتقال مباشرة إلى تمارين ذلك اليوم</p>
+            </div>
+            <span id="roadmapActiveLabel" class="text-[11px] font-bold text-red-400 ltr"></span>
+          </div>
+          <div id="workoutRoadmapGrid" class="space-y-3 max-h-96 overflow-y-auto pe-1"></div>
+        </div>
       </section>
 
       <!-- ============ VIEW 3: WORKOUT EXPERIENCE ============ -->
@@ -631,6 +699,17 @@
 
       <!-- ============ VIEW 7: ANALYTICS & MUSCLE MAP ============ -->
       <section id="view-analytics" class="hidden view-enter space-y-5">
+        <div id="weeklyReportCard" class="surface rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold">التقرير التدريبي الفعلي / Weekly Training Report</h3>
+              <p class="text-[11px] muted mt-0.5">مبني حصرياً على سجلات التمرين المحفوظة لديك بدون أي بيانات وهمية</p>
+            </div>
+            <span id="wrActiveWeekBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 num"></span>
+          </div>
+          <div id="weeklyReportBody" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          <div id="weeklyReportPrBox" class="hidden pt-2 border-t border-white/10 text-xs"></div>
+        </div>
         <div class="surface rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1422,7 +1501,7 @@
         return true;
       });
 
-      document.getElementById('mmList').innerHTML = filtered.slice(0, 60).map(({ name, muscle, rec }) => `
+      document.getElementById('mmList').innerHTML = filtered.map(({ name, muscle, rec }) => `
         <div class="surface rounded-2xl p-4 flex flex-col sm:flex-row gap-3.5 items-stretch">
           <div class="w-full sm:w-28 h-28 bg-white rounded-xl p-1.5 flex items-center justify-center shrink-0 border border-slate-200/80">
             ${renderExerciseMedia(name, muscle)}
@@ -2679,6 +2758,401 @@
       renderDayCardsV3();
       injectPreviousPerformanceBanners();
     }, 120);
+  })();
+  </script>
+
+  <script>
+  (function() {
+    if (typeof PROGRAMS === 'undefined' || typeof state === 'undefined') return;
+    function escR(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function renderProgramCompare() {
+      const tbody = document.getElementById('programCompareBody');
+      if (!tbody) return;
+      const isEn = state.lang === 'en';
+      const headRow = document.getElementById('programCompareHeadRow');
+      if (headRow) {
+        const labels = isEn
+          ? ['Program', 'Frequency', 'Phases', 'Weeks', 'Workout Days', 'Entries']
+          : ['البرنامج', 'الأيام / الأسبوع', 'المراحل', 'الأسابيع', 'أيام التمرين', 'التمارين'];
+        headRow.innerHTML = labels.map((lbl, idx) =>
+          `<th class="py-2.5 px-3 ${idx === 0 ? 'text-start' : 'text-center'} font-bold whitespace-nowrap">${lbl}</th>`
+        ).join('');
+      }
+      tbody.innerHTML = PROGRAMS.map((p, i) => {
+        const weeks = p.phases.reduce((a, ph) => a + (ph.weeks?.length || 0), 0);
+        const days = p.phases.reduce((a, ph) => a + (ph.weeks || []).reduce((b, w) => b + (w.days?.length || 0), 0), 0);
+        const entries = p.phases.reduce((a, ph) => a + (ph.weeks || []).reduce((b, w) => b + (w.days || []).reduce((c, d) => c + (d.exercises?.length || 0), 0), 0), 0);
+        const active = i === state.progIdx;
+        return `<tr class="${active ? 'bg-red-500/10' : 'hover:bg-white/5'} transition">
+          <td class="py-2.5 px-3 text-start font-bold whitespace-nowrap"><span class="ltr inline-block">${escR(p.title)}</span>${active ? ' <span class="ms-1.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 align-middle">ACTIVE</span>' : ''}</td>
+          <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="num">${escR(p.freq || '-')}</span></td>
+          <td class="py-2.5 px-3 text-center"><span class="num font-semibold">${p.phases.length}</span></td>
+          <td class="py-2.5 px-3 text-center"><span class="num font-semibold">${weeks}</span></td>
+          <td class="py-2.5 px-3 text-center"><span class="num font-semibold">${days}</span></td>
+          <td class="py-2.5 px-3 text-center"><span class="num font-semibold">${entries}</span></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderWorkoutRoadmap() {
+      const box = document.getElementById('workoutRoadmapGrid');
+      const lbl = document.getElementById('roadmapActiveLabel');
+      if (!box) return;
+      const p = activeProgram();
+      if (lbl) lbl.textContent = p.title;
+      box.innerHTML = p.phases.map((ph, phI) => `
+        <div class="surface-2 rounded-xl p-3 space-y-2 border border-white/10">
+          <div class="text-xs font-extrabold ltr flex justify-between">
+            <span>${escR(ph.name)}</span>
+            <span class="muted num">${ph.weeks.length} wk</span>
+          </div>
+          <div class="space-y-2">
+            ${ph.weeks.map((wk, wI) => `
+              <div class="space-y-1">
+                <div class="text-[10px] font-bold muted ltr">${escR(wk.name)}</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${wk.days.map((d, dI) => {
+                    const ds = getDayStats(state.progIdx, phI, wI, dI);
+                    const cls = ds.pct === 100
+                      ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                      : ds.done > 0
+                        ? 'bg-amber-500/20 text-amber-400 border-amber-500/40'
+                        : 'bg-white/5 muted border-white/10';
+                    const isCur = phI === state.phaseIdx && wI === state.weekIdx && dI === state.dayIdx;
+                    return `<button data-rm="${phI}:${wI}:${dI}" class="px-2 py-1 rounded-lg text-[10px] font-bold border ltr ${cls} ${isCur ? 'ring-1 ring-red-500' : ''}">
+                      ${escR(d.name)} <span class="num">${ds.pct}%</span>
+                    </button>`;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-rm]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [phI, wI, dI] = btn.dataset.rm.split(':').map(Number);
+          state.phaseIdx = phI; state.weekIdx = wI; state.dayIdx = dI; state.gmIdx = 0;
+          saveState();
+          if (typeof switchView === 'function') switchView('workout');
+          else document.querySelector('[data-nav="workout"]')?.click();
+        });
+      });
+    }
+
+    function renderWeeklyReport() {
+      const body = document.getElementById('weeklyReportBody');
+      const badge = document.getElementById('wrActiveWeekBadge');
+      const prBox = document.getElementById('weeklyReportPrBox');
+      if (!body) return;
+      const w = activeWeek();
+      const isEn = state.lang === 'en';
+      if (badge) badge.textContent = `${activeProgram().title} • ${w.name}`;
+
+      let plannedDays = w.days.length, completedDays = 0, totalSets = 0, doneSets = 0, totalReps = 0, totalVol = 0;
+      let bestSet = null;
+      const pid = activeProgram().id;
+
+      w.days.forEach((d, dI) => {
+        const ds = getDayStats(state.progIdx, state.phaseIdx, state.weekIdx, dI);
+        if (ds.pct === 100 && ds.total > 0) completedDays++;
+        totalSets += ds.total;
+        doneSets += ds.done;
+        (d.exercises || []).forEach((ex, eI) => {
+          const logs = state.logs[`${pid}__p${state.phaseIdx}__w${state.weekIdx}__d${dI}__e${eI}`] || [];
+          logs.forEach(s => {
+            if (!s || !s.done) return;
+            const wt = parseFloat(s.w) || 0;
+            const rp = parseInt(s.r, 10) || 0;
+            totalReps += rp;
+            if (wt > 0 && rp > 0) {
+              totalVol += wt * rp;
+              if (!bestSet || wt > bestSet.wt) bestSet = { name: ex.name, wt, rp };
+            }
+          });
+        });
+      });
+
+      const pct = totalSets ? Math.round((doneSets / totalSets) * 100) : 0;
+      const tiles = [
+        { lbl: isEn ? 'Completed Days' : 'الأيام المكتملة', val: `${completedDays}/${plannedDays}` },
+        { lbl: isEn ? 'Working Sets' : 'المجموعات المنجزة', val: `${doneSets}/${totalSets} (${pct}%)` },
+        { lbl: isEn ? 'Total Reps' : 'إجمالي التكرارات', val: totalReps ? totalReps.toLocaleString() : '—' },
+        { lbl: isEn ? 'Training Volume' : 'حجم التدريب', val: totalVol ? `${Math.round(totalVol).toLocaleString()} ${state.unit}` : '—' },
+      ];
+      body.innerHTML = tiles.map(t => `
+        <div class="surface-2 rounded-xl p-3 border border-white/10">
+          <div class="text-[10px] font-bold muted uppercase">${escR(t.lbl)}</div>
+          <div class="text-lg font-black num mt-1">${escR(t.val)}</div>
+        </div>
+      `).join('');
+
+      if (prBox) {
+        if (bestSet) {
+          prBox.classList.remove('hidden');
+          prBox.innerHTML = `<span class="text-emerald-400 font-bold">${isEn ? 'Top Logged Load This Week:' : 'أعلى وزن مسجل هذا الأسبوع:'}</span> <span class="ltr font-extrabold">${escR(bestSet.name)}</span> — <span class="num font-black">${bestSet.wt} ${state.unit} × ${bestSet.rp}</span>`;
+        } else {
+          prBox.classList.remove('hidden');
+          prBox.innerHTML = `<span class="muted">${isEn ? 'No completed sets with logged weights for this week yet. Log sets in Workout or Gym Mode to populate real analytics.' : 'لا توجد مجموعات مكتملة مسجلة بأوزان في هذا الأسبوع بعد. سجّل تمارينك لعرض الإحصائيات الفعلية.'}</span>`;
+        }
+      }
+    }
+
+    // Re-render whenever user switches views
+    document.querySelectorAll('[data-nav]').forEach(b => {
+      b.addEventListener('click', () => {
+        setTimeout(() => {
+          renderProgramCompare();
+          renderWorkoutRoadmap();
+          renderWeeklyReport();
+        }, 60);
+      });
+    });
+    setTimeout(() => {
+      renderProgramCompare();
+      renderWorkoutRoadmap();
+      renderWeeklyReport();
+    }, 150);
+  })();
+  </script>
+
+  <!-- PWA iOS / Manual Install Modal -->
+  <div id="pwaIosModal" class="hidden fixed inset-0 z-[9990] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="surface rounded-2xl max-w-sm w-full p-5 space-y-4 border border-white/15">
+      <div class="flex items-center gap-3">
+        <img src="data:image/png;base64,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" alt="IRON ATLAS" class="w-12 h-12 rounded-xl border border-white/10" />
+        <div>
+          <h3 class="text-sm font-extrabold">تثبيت IRON ATLAS</h3>
+          <p class="text-[11px] muted">Install on your Home Screen</p>
+        </div>
+      </div>
+      <div id="pwaManualInstructions" class="text-xs leading-relaxed space-y-2 text-2"></div>
+      <button id="pwaIosClose" class="w-full py-2 rounded-xl text-xs font-extrabold btn-primary">حسناً / Got it</button>
+    </div>
+  </div>
+
+  <!-- PWA Update Available Toast -->
+  <div id="pwaUpdateBanner" class="hidden fixed bottom-5 end-5 z-[9995] surface rounded-2xl p-3.5 border border-emerald-500/40 shadow-2xl flex items-center gap-3 max-w-xs">
+    <div class="text-xs font-bold">تحديث جديد متاح لتطبيق IRON ATLAS</div>
+    <button id="pwaUpdateBtn" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white">تحديث الآن</button>
+  </div>
+
+  <script>
+  (function() {
+    const DISMISS_KEY = 'iron_atlas_pwa_banner_dismissed_v1';
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    const installBtn = document.getElementById('pwaInstallBtn');
+    const dashBanner = document.getElementById('pwaDashBanner');
+    const bannerInstall = document.getElementById('pwaBannerInstall');
+    const bannerDismiss = document.getElementById('pwaBannerDismiss');
+    const iosModal = document.getElementById('pwaIosModal');
+    const iosClose = document.getElementById('pwaIosClose');
+    const manualBox = document.getElementById('pwaManualInstructions');
+    const offlineBadge = document.getElementById('pwaOfflineBadge');
+    const updateBanner = document.getElementById('pwaUpdateBanner');
+    const updateBtn = document.getElementById('pwaUpdateBtn');
+
+    let deferredPrompt = null;
+    let waitingWorker = null;
+
+    function isDismissed() {
+      try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; }
+    }
+    function setDismissed() {
+      try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
+    }
+
+    function showManualInstallGuide() {
+      if (!manualBox || !iosModal) return;
+      if (isIos) {
+        manualBox.innerHTML =
+          '<p><strong>على iPhone / iPad (Safari):</strong></p>' +
+          '<ol class="list-decimal ps-4 space-y-1">' +
+          '<li>اضغط على زر المشاركة (<strong>Share</strong>) في أسفل المتصفح.</li>' +
+          '<li>اختر <strong>Add to Home Screen</strong> (إضافة إلى الشاشة الرئيسية).</li>' +
+          '<li>اضغط <strong>Add</strong> لفتح IRON ATLAS كتطبيق مستقل.</li>' +
+          '</ol>';
+      } else {
+        manualBox.innerHTML =
+          '<p><strong>على Android / Desktop (Chrome أو Edge أو Samsung Internet):</strong></p>' +
+          '<ol class="list-decimal ps-4 space-y-1">' +
+          '<li>افتح قائمة المتصفح (الثلاث نقط <strong>⋮</strong>).</li>' +
+          '<li>اختر <strong>Install App</strong> أو <strong>Add to Home Screen</strong>.</li>' +
+          '<li>أكد التثبيت وسيظهر IRON ATLAS على شاشتك الرئيسية.</li>' +
+          '</ol>';
+      }
+      iosModal.classList.remove('hidden');
+    }
+
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice.catch(() => null);
+        deferredPrompt = null;
+        if (choice && choice.outcome === 'accepted') {
+          installBtn?.classList.add('hidden');
+          dashBanner?.classList.add('hidden');
+        }
+      } else {
+        showManualInstallGuide();
+      }
+    }
+
+    // Show install UI only when NOT already installed
+    if (!isStandalone) {
+      if (installBtn) {
+        installBtn.classList.remove('hidden');
+        installBtn.classList.add('inline-flex');
+      }
+      if (dashBanner && !isDismissed()) {
+        dashBanner.classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (!isStandalone) {
+        installBtn?.classList.remove('hidden');
+        installBtn?.classList.add('inline-flex');
+        if (!isDismissed()) dashBanner?.classList.remove('hidden');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      installBtn?.classList.add('hidden');
+      dashBanner?.classList.add('hidden');
+    });
+
+    installBtn?.addEventListener('click', triggerInstall);
+    bannerInstall?.addEventListener('click', triggerInstall);
+    bannerDismiss?.addEventListener('click', () => {
+      setDismissed();
+      dashBanner?.classList.add('hidden');
+    });
+    iosClose?.addEventListener('click', () => iosModal?.classList.add('hidden'));
+    iosModal?.addEventListener('click', (e) => { if (e.target === iosModal) iosModal.classList.add('hidden'); });
+
+    // Offline / Online live indicator (logs always persist locally in localStorage)
+    function syncNetworkBadge() {
+      if (!offlineBadge) return;
+      offlineBadge.classList.toggle('hidden', navigator.onLine);
+    }
+    window.addEventListener('online', syncNetworkBadge);
+    window.addEventListener('offline', syncNetworkBadge);
+    syncNetworkBadge();
+
+    // Service Worker registration & safe update prompt
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .then((reg) => {
+            if (reg.waiting) {
+              waitingWorker = reg.waiting;
+              updateBanner?.classList.remove('hidden');
+            }
+            reg.addEventListener('updatefound', () => {
+              const nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', () => {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  waitingWorker = nw;
+                  updateBanner?.classList.remove('hidden');
+                }
+              });
+            });
+          })
+          .catch(() => {});
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (refreshing) return;
+          refreshing = true;
+          window.location.reload();
+        });
+      });
+    }
+
+    updateBtn?.addEventListener('click', () => {
+      if (waitingWorker) {
+        waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      }
+      updateBanner?.classList.add('hidden');
+    });
+  })();
+  </script>
+
+  <script>
+  (function() {
+    if (typeof state === 'undefined') return;
+    // Live-sync V3 Day Cards whenever user checks off sets inside #exercisesList
+    const exList = document.getElementById('exercisesList');
+    if (exList) {
+      exList.addEventListener('change', (e) => {
+        if (e.target && (e.target.matches('[data-log-done]') || e.target.matches('[data-log-w]') || e.target.matches('[data-log-r]'))) {
+          setTimeout(() => {
+            if (typeof window.renderWorkoutView === 'function') {
+              // Refresh day card percentages only without rebuilding active inputs
+              const grid = document.getElementById('dayCardsGrid');
+              if (grid && typeof activeWeek === 'function' && typeof getDayStats === 'function') {
+                const w = activeWeek();
+                let doneDays = 0;
+                const isEn = state.lang === 'en';
+                grid.querySelectorAll('[data-v3day]').forEach((btn) => {
+                  const i = +btn.dataset.v3day;
+                  const ds = getDayStats(state.progIdx, state.phaseIdx, state.weekIdx, i);
+                  const status = ds.pct === 100 ? 'done' : ds.done > 0 ? 'prog' : 'todo';
+                  if (status === 'done') doneDays++;
+                  btn.classList.toggle('done', status === 'done');
+                  const bar = btn.querySelector('.h-full');
+                  if (bar) {
+                    bar.style.width = ds.pct + '%';
+                    bar.className = 'h-full transition-all ' + (status === 'done' ? 'bg-emerald-500' : 'bg-red-500');
+                  }
+                  const pctSpan = btn.querySelectorAll('.num');
+                  if (pctSpan.length) pctSpan[pctSpan.length - 1].textContent = ds.pct + '%';
+                  const badge = btn.querySelector('span.rounded-full');
+                  if (badge) {
+                    badge.textContent = status === 'done' ? (isEn ? 'Completed' : 'مكتمل') : status === 'prog' ? (isEn ? 'In Progress' : 'قيد التنفيذ') : (isEn ? 'Not Started' : 'لم يبدأ');
+                    badge.className = 'shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ' + (status === 'done' ? 'bg-emerald-500/20 text-emerald-400' : status === 'prog' ? 'bg-amber-500/20 text-amber-400' : 'bg-white/10 muted');
+                  }
+                });
+                const wb = document.getElementById('wkWeekSummaryBadge');
+                if (wb) wb.textContent = `${doneDays}/${w.days.length} ${isEn ? 'days complete' : 'أيام مكتملة'}`;
+              }
+            }
+          }, 40);
+        }
+      });
+    }
+
+    // Re-sync V3 sections on language toggle
+    const langBtn = document.getElementById('langToggle');
+    if (langBtn) {
+      langBtn.addEventListener('click', () => {
+        setTimeout(() => {
+          const isEn = state.lang === 'en';
+          const headRow = document.getElementById('programCompareHeadRow');
+          if (headRow) {
+            const labels = isEn
+              ? ['Program', 'Frequency', 'Phases', 'Weeks', 'Workout Days', 'Entries']
+              : ['البرنامج', 'الأيام / الأسبوع', 'المراحل', 'الأسابيع', 'أيام التمرين', 'التمارين'];
+            headRow.innerHTML = labels.map((lbl, idx) =>
+              `<th class="py-2.5 px-3 ${idx === 0 ? 'text-start' : 'text-center'} font-bold whitespace-nowrap">${lbl}</th>`
+            ).join('');
+          }
+          // Refresh day cards & header language
+          if (typeof renderWorkoutView === 'function' && !document.getElementById('view-workout')?.classList.contains('hidden')) {
+            renderWorkoutView();
+          }
+        }, 60);
+      });
+    }
   })();
   </script>
 </body>
