@@ -1,5 +1,5 @@
 /* IRON ATLAS V3 — Service Worker */
-const CACHE_NAME = 'iron-atlas-v3-pwa-v1';
+const CACHE_NAME = 'iron-atlas-v3-pwa-v2';
 const APP_SHELL = [
   './',
   './index.html',
